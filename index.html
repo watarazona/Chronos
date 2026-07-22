@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos | Creador de Cuentas Regresivas Premium</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Variadas y Premium) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;700&family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600;800&family=Lato:wght@300;400;700&family=Montserrat:wght@300;500;700;900&family=Orbitron:wght@400;700;900&family=Oswald:wght@300;500;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;500;700&family=Raleway:wght@300;500;800&family=Righteous&family=Roboto+Mono:wght@400;700&family=Syne:wght@500;800&family=Outfit:wght@400;600;800&family=Unbounded:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons para UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="h-screen w-screen flex flex-col text-sm">
+
+    <!-- Top Navigation -->
+    <header id="topbar" class="h-14 bg-slate-900 border-b border-slate-800 flex items-center justify-between px-4 sm:px-6 shrink-0 z-20">
+        <div class="flex items-center gap-2 text-blue-400">
+            <!-- Toggle Sidebar for Mobile -->
+            <button id="btn-toggle-sidebar" class="md:hidden p-1.5 text-slate-300 hover:text-white hover:bg-slate-800 rounded transition-colors mr-1" title="Configuraciones">
+                <i class="ph ph-sliders-horizontal text-xl"></i>
+            </button>
+            <i class="ph-fill ph-timer text-2xl"></i>
+            <span class="font-bold text-base sm:text-lg tracking-wider font-['Orbitron'] text-white">CHRONOS</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+            <button id="btn-save" class="px-2.5 py-1.5 sm:px-3 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors flex items-center gap-2 border border-slate-700" title="Guardar">
+                <i class="ph ph-floppy-disk"></i> <span class="hidden sm:inline">Guardar</span>
+            </button>
+            <button id="btn-share" class="px-2.5 py-1.5 sm:px-3 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors flex items-center gap-2 border border-slate-700" title="Compartir">
+                <i class="ph ph-share-network"></i> <span class="hidden sm:inline">Compartir</span>
+            </button>
+            <button id="btn-fullscreen" class="px-3 py-1.5 sm:px-4 bg-blue-600 hover:bg-blue-500 text-white rounded-md transition-colors flex items-center gap-2 font-medium shadow-lg shadow-blue-500/20">
+                <i class="ph ph-play"></i> <span class="hidden sm:inline">Presentar</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden relative">
+        
+        <!-- Sidebar Overlay for Mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 z-20 hidden md:hidden transition-opacity duration-300"></div>
+
+        <!-- Sidebar Configurations -->
+        <aside id="sidebar" class="fixed md:static inset-y-0 left-0 transform -translate-x-full md:translate-x-0 w-80 glass-panel flex flex-col h-full shrink-0 z-30 transition-transform duration-300 ease-in-out overflow-y-auto">
+            
+            <!-- Tabs -->
+            <div class="flex border-b border-slate-700 items-center justify-between">
+                <div class="flex flex-1">
+                    <button class="flex-1 py-3 text-center border-b-2 border-blue-500 font-medium text-blue-400 bg-slate-800/50" data-tab="general">General</button>
+                    <button class="flex-1 py-3 text-center border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors" data-tab="element">Propiedades</button>
+                </div>
+                <button id="btn-close-sidebar" class="md:hidden p-3 text-slate-400 hover:text-white transition-colors border-l border-slate-700" title="Cerrar panel">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Tab Content: General -->
+            <div id="tab-general" class="p-5 space-y-6">
+                <!-- Añadir Elementos -->
+                <div class="pb-4 border-b border-slate-700/50">
+                    <button id="btn-add-text" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-md transition-colors flex items-center justify-center gap-2 font-medium shadow-lg shadow-blue-500/20">
+                        <i class="ph ph-text-t text-lg"></i> Añadir Bloque de Texto
+                    </button>
+                </div>
+
+                <!-- Fecha Objetivo -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Fecha y Hora Objetivo</h3>
+                    <input type="datetime-local" id="input-target-date" class="w-full bg-slate-800 border border-slate-700 rounded-md px-3 py-2 text-slate-200 focus:outline-none focus:border-blue-500">
+                </div>
+
+                <!-- Fondo -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Fondo</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-300">Color Base</span>
+                            <input type="color" id="input-bg-color" value="#0f172a">
+                        </div>
+                        
+                        <div class="border-2 border-dashed border-slate-600 rounded-lg p-4 text-center hover:bg-slate-800/50 transition-colors cursor-pointer relative" id="upload-zone">
+                            <input type="file" id="input-bg-image" accept="image/jpeg, image/png, image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            <i class="ph ph-image text-3xl text-slate-400 mb-2"></i>
+                            <p class="text-slate-400 text-xs">Click o arrastra una imagen<br>(JPG, PNG, WebP)</p>
+                        </div>
+                        
+                        <div id="bg-image-controls" class="hidden space-y-3 p-3 bg-slate-800/50 rounded-md border border-slate-700">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Ajuste</span>
+                                <select id="input-bg-size" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs">
+                                    <option value="cover">Cubrir (Cover)</option>
+                                    <option value="contain">Contener (Contain)</option>
+                                </select>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Superposición</span>
+                                <div class="flex items-center gap-2">
+                                    <input type="color" id="input-overlay-color" value="#000000" class="w-6 h-6">
+                                    <input type="range" id="input-overlay-opacity" min="0" max="1" step="0.1" value="0.4" class="w-20">
+                                </div>
+                            </div>
+                            <button id="btn-remove-bg" class="w-full py-1.5 text-xs font-semibold text-red-400 bg-red-950/20 hover:bg-red-900/20 rounded transition-colors mt-3">
+                                Quitar Imagen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Audio & Efectos -->
+                <div class="space-y-4 pt-4 border-t border-slate-700/50">
+                     <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Efectos Especiales</h3>
+                     
+                     <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                        <input type="checkbox" id="input-sound" class="rounded bg-slate-800 border-slate-700 text-blue-500 focus:ring-blue-500">
+                        Cuenta regresiva por voz (10s)
+                     </label>
+
+                     <!-- Mensaje al finalizar -->
+                     <div class="space-y-3 pt-2">
+                         <label class="flex items-center gap-2.5 cursor-pointer text-slate-300">
+                            <input type="checkbox" id="input-show-end-msg" class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-blue-500 focus:ring-blue-500 focus:ring-offset-slate-900">
+                            <span class="text-xs font-medium text-slate-200">Mostrar mensaje al finalizar</span>
+                         </label>
+                         <div id="end-msg-text-container" class="hidden space-y-1">
+                             <label class="block text-[10px] text-slate-400 uppercase tracking-wider">Texto del Mensaje</label>
+                             <input type="text" id="input-end-msg-text" value="¡YA ESTAMOS EN VIVO!" class="w-full bg-slate-900 border border-slate-700 rounded-md px-3 py-1.5 focus:outline-none focus:border-blue-500 text-slate-100 text-xs font-medium">
+                         </div>
+                     </div>
+                     
+                     <!-- Reiniciar Editor -->
+                     <div class="pt-4 border-t border-slate-700/50">
+                         <button id="btn-reset-project" class="w-full py-2 bg-slate-800/60 hover:bg-slate-750 hover:text-slate-100 text-slate-400 border border-slate-700/60 rounded transition-colors text-xs font-semibold flex items-center justify-center gap-1.5" title="Restablecer diseño al estado inicial">
+                             <i class="ph ph-arrow-counter-clockwise"></i> Restablecer Diseño
+                         </button>
+                     </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Element (Contextual) -->
+            <div id="tab-element" class="p-5 space-y-6 hidden">
+                <div id="no-selection-msg" class="text-center text-slate-500 py-10">
+                    <i class="ph ph-hand-pointing text-4xl mb-2"></i>
+                    <p>Selecciona un elemento en el lienzo para editar sus propiedades.</p>
+                </div>
+
+                <div id="element-controls" class="hidden space-y-5">
+                    
+
+
+                    <!-- Controles de Texto (solo si es texto) -->
+                    <div id="controls-text" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Contenido</label>
+                            <input type="text" id="prop-content" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 focus:border-blue-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Tipografía</label>
+                            <select id="prop-font" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5 focus:border-blue-500 outline-none">
+                                <option value="Outfit">Outfit (Premium Sans)</option>
+                                <option value="Syne">Syne (Modern/Artistic)</option>
+                                <option value="Unbounded">Unbounded (Tech/Bold)</option>
+                                <option value="Cormorant Garamond">Cormorant Garamond (Classic Serif)</option>
+                                <option value="Inter">Inter (Sans)</option>
+                                <option value="Roboto Mono">Roboto Mono (Monospace)</option>
+                                <option value="Montserrat">Montserrat (Sans)</option>
+                                <option value="Oswald">Oswald (Display)</option>
+                                <option value="Playfair Display">Playfair Display (Serif)</option>
+                                <option value="Cinzel">Cinzel (Serif)</option>
+                                <option value="Orbitron">Orbitron (Sci-Fi)</option>
+                                <option value="Bebas Neue">Bebas Neue (Display)</option>
+                                <option value="Righteous">Righteous (Display)</option>
+                                <option value="Dancing Script">Dancing Script (Cursive)</option>
+                                <option value="Pacifico">Pacifico (Handwriting)</option>
+                                <option value="Permanent Marker">Permanent Marker</option>
+                            </select>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="flex-1">
+                                <label class="block text-xs text-slate-400 mb-1">Peso</label>
+                                <select id="prop-weight" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5">
+                                    <option value="300">Light</option>
+                                    <option value="400">Regular</option>
+                                    <option value="600">SemiBold</option>
+                                    <option value="700">Bold</option>
+                                    <option value="900">Black</option>
+                                </select>
+                            </div>
+                             <div class="flex-1">
+                                <label class="block text-xs text-slate-400 mb-1">Alineación</label>
+                                <div class="flex bg-slate-800 border border-slate-700 rounded overflow-hidden">
+                                    <button class="flex-1 py-1.5 hover:bg-slate-700 btn-align" data-align="left"><i class="ph ph-text-align-left"></i></button>
+                                    <button class="flex-1 py-1.5 hover:bg-slate-700 btn-align border-x border-slate-700" data-align="center"><i class="ph ph-text-align-center"></i></button>
+                                    <button class="flex-1 py-1.5 hover:bg-slate-700 btn-align" data-align="right"><i class="ph ph-text-align-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controles de Timer (solo si es timer) -->
+                    <div id="controls-timer" class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">Estilo Visual</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button class="btn-timer-style py-2 bg-slate-800 border border-slate-700 rounded text-xs hover:border-blue-500 transition-colors" data-style="glass">Glass</button>
+                                <button class="btn-timer-style py-2 bg-slate-800 border border-slate-700 rounded text-xs hover:border-blue-500 transition-colors" data-style="solid">Sólido</button>
+                                <button class="btn-timer-style py-2 bg-slate-800 border border-slate-700 rounded text-xs hover:border-blue-500 transition-colors" data-style="minimal">Minimal</button>
+                            </div>
+                        </div>
+                         <div>
+                            <label class="block text-xs text-slate-400 mb-1">Etiquetas</label>
+                            <select id="prop-timer-lang" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1.5">
+                                <option value="es">Español (Días, Horas...)</option>
+                                <option value="en">Inglés (Days, Hours...)</option>
+                                <option value="none">Ocultar</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Controles Comunes (Color, Tamaño, Posición) -->
+                    <div class="space-y-4 pt-4 border-t border-slate-700/50">
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-300">Color Primario</span>
+                            <input type="color" id="prop-color">
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-1">
+                                <label class="text-xs text-slate-400">Escala / Tamaño</label>
+                                <span id="val-size" class="text-xs text-slate-500">1x</span>
+                            </div>
+                            <input type="range" id="prop-size" min="0.5" max="5" step="0.1" class="w-full">
+                        </div>
+                        
+                         <div>
+                            <div class="flex justify-between mb-1">
+                                <label class="text-xs text-slate-400">Espaciado (Letter Spacing)</label>
+                            </div>
+                            <input type="range" id="prop-tracking" min="0" max="1" step="0.05" class="w-full">
+                        </div>
+
+                        <!-- Posición Manual -->
+                        <div class="space-y-2 pt-2">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Posición X (%)</label>
+                                    <input type="number" id="prop-x" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1">
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-slate-400 mb-1">Posición Y (%)</label>
+                                    <input type="number" id="prop-y" class="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1">
+                                </div>
+                            </div>
+                             <!-- Botones de alineación rápida -->
+                             <div class="grid grid-cols-2 gap-2 pt-1 pb-4">
+                                 <button id="btn-align-center-x" class="py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-xs transition-colors flex items-center justify-center gap-1">
+                                     <i class="ph ph-align-center-horizontal"></i> Centrar X
+                                 </button>
+                                 <button id="btn-align-center-y" class="py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-xs transition-colors flex items-center justify-center gap-1">
+                                     <i class="ph ph-align-center-vertical"></i> Centrar Y
+                                 </button>
+                             </div>
+                             
+                             <!-- Botón de eliminación destructiva al final -->
+                             <div class="pt-4 border-t border-slate-700/40">
+                                 <button id="btn-delete-element" class="w-full py-2 bg-red-950/20 hover:bg-red-900/20 text-red-400 hover:text-red-300 border border-red-900/40 rounded transition-colors flex items-center justify-center gap-2 text-xs font-semibold" title="Eliminar Elemento">
+                                     <i class="ph ph-trash text-sm"></i> Eliminar Elemento
+                                 </button>
+                             </div>
+                         </div>
+                     </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace (Canvas Area) -->
+        <main id="workspace" class="flex-1 relative flex items-center justify-center p-4 md:p-8 transition-all">
+            
+            <!-- Botón salir fullscreen -->
+            <button id="btn-exit-fullscreen" class="hidden absolute top-6 right-6 z-50 bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 text-white rounded-full p-3 transition-colors shadow-2xl">
+                <i class="ph ph-corners-in text-2xl"></i>
+            </button>
+
+            <!-- Contenedor que simula la pantalla final (16:9 por defecto o responsivo) -->
+            <div id="render-area" class="rounded-xl relative ring-1 ring-slate-700/50">
+                <!-- Background Image & Overlay Layers -->
+                <div id="layer-bg-image" class="absolute inset-0 bg-cover bg-center transition-all duration-500"></div>
+                <div id="layer-bg-overlay" class="absolute inset-0 transition-opacity duration-300"></div>
+                
+                <!-- Elements Layer (populated by JS) -->
+                <div id="layer-elements" class="absolute inset-0"></div>
+            </div>
+            
+            <!-- Drag and drop file overlay -->
+            <div id="drop-overlay">
+                <i class="ph ph-upload-simple text-6xl mb-4 animate-bounce"></i>
+                <h2 class="text-2xl font-bold">Suelta la imagen aquí</h2>
+                <p class="opacity-80">Se establecerá como fondo del contador</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Help Button & Modal -->
+    <button id="btn-help" class="fixed bottom-4 right-4 w-9 h-9 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-full flex items-center justify-center shadow-lg transition-all hover:scale-105 z-40" title="Ayuda e Instrucciones">
+        <i class="ph ph-question text-lg"></i>
+    </button>
+
+    <div id="help-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center pb-3 border-b border-slate-800">
+                <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+                    <i class="ph ph-info text-blue-400 text-lg"></i> Guía rápida de Chronos
+                </h3>
+                <button id="btn-close-help" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="ph ph-x text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4 text-xs text-slate-300">
+                <div>
+                    <h4 class="font-bold text-slate-200 mb-1">🎮 Control del Lienzo</h4>
+                    <p class="mb-0.5">• <strong>Arrastrar:</strong> Clic sostenido y mueve el texto o reloj para posicionarlo.</p>
+                    <p class="mb-0.5">• <strong>Editar texto:</strong> Doble clic en cualquier texto para escribir libremente.</p>
+                    <p>• <strong>Centrar:</strong> Selecciona un elemento y usa "Centrar X" o "Centrar Y" en Propiedades.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-slate-200 mb-1">⌨️ Atajos de Teclado</h4>
+                    <div class="grid grid-cols-2 gap-2 text-[10px] font-mono bg-slate-955 bg-slate-950/60 p-2.5 rounded border border-slate-800/80">
+                        <div>Ctrl + Z : Deshacer</div>
+                        <div>Ctrl + Y : Rehacer</div>
+                        <div>Ctrl + C : Copiar</div>
+                        <div>Ctrl + V : Pegar</div>
+                        <div>Supr/Backs : Eliminar</div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-slate-200 mb-1">📺 Cómo Proyectar (Video Beam)</h4>
+                    <p class="mb-0.5">1. Conecta el proyector en modo <strong>Extender pantallas</strong>.</p>
+                    <p class="mb-0.5">2. Copia el link de <strong>Compartir</strong>.</p>
+                    <p class="mb-0.5">3. Abre ese link en la pantalla del proyector en pantalla completa.</p>
+                    <p>¡Cualquier cambio que hagas en tu laptop se actualizará en vivo automáticamente!</p>
+                </div>
+            </div>
+
+            <button id="btn-close-help-confirm" class="w-full py-2 bg-blue-650 hover:bg-blue-600 text-white font-medium rounded-md transition-colors text-xs shadow-lg shadow-blue-900/10">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container" class="fixed top-16 right-6 z-50 flex flex-col gap-2 pointer-events-none items-end"></div>
+
+    <!-- App Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="chronos-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Anillo exterior estilizado del cronómetro -->
+  <circle cx="16" cy="16" r="12" fill="none" stroke="url(#chronos-glow)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="75 10" />
+  
+  <!-- Manecillas minimalistas representando cuenta regresiva -->
+  <path d="M16 9v7l4.5 4.5" fill="none" stroke="url(#chronos-glow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Detalle del pulsador superior del temporizador -->
+  <path d="M14 4h4M16 4v2" fill="none" stroke="url(#chronos-glow)" stroke-width="2" stroke-linecap="round" />
+  
+  <!-- Pequeño nodo flotante futurista -->
+  <circle cx="16" cy="16" r="1.5" fill="#38bdf8" />
+</svg>
